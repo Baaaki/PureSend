@@ -27,7 +27,7 @@ RUN CGO_ENABLED=0 go build -trimpath \
       -o /server ./cmd/server
 
 # Stage 2: runtime — a small image containing only the binary
-FROM alpine:3.24
+FROM alpine:3.25
 WORKDIR /data
 COPY --from=build /server /usr/local/bin/server
 
